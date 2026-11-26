@@ -1,11 +1,7 @@
 import "../../styles/experience.css";
 import { motion } from "framer-motion";
 const experiences = [
-  {
-    date: "Jul 2021 - May 2022",
-    company: "Infinity Idea Technologies | Vizag",
-    role: "Started as Intern → Jr Developer",
-  },
+  
   {
     date: "Jun 2022 - Jan 2023",
     company: "GVR InfoSystems | Hyderabad",

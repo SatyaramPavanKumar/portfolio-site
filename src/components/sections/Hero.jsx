@@ -1,12 +1,12 @@
 import profileimage from "../../assets/7.png";
-import { motion } from "framer-motion";
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion"; // Motion import add chesam[cite: 1]
 import "../../styles/hero.css";
 
+// 1. START_DATE ni Component Bayata declare cheyali (Static Reference)[cite: 1]
+const START_DATE = new Date("2022-06-06T10:56:01");
 
 export default function Hero() {
-  const startDate = new Date("2021-07-05T10:56:01");
-
   const [experience, setExperience] = useState({
     years: 0,
     months: 0,
@@ -17,58 +17,59 @@ export default function Hero() {
   });
 
   useEffect(() => {
-    const now = new Date();
-    const diff = now - startDate;
+    let rampInterval = null;
+    let tickInterval = null;
 
-    // Target values
-    const targetYears = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
-    const targetMonths = Math.floor(diff / (1000 * 60 * 60 * 24 * 30)) % 12;
-    const targetDays = Math.floor(diff / (1000 * 60 * 60 * 24)) % 30;
-    const targetHours = Math.floor(diff / (1000 * 60 * 60)) % 24;
-    const targetMinutes = Math.floor(diff / (1000 * 60)) % 60;
-    const targetSeconds = Math.floor(diff / 1000) % 60;
+    // Helper function to calculate exact difference[cite: 1]
+    const getCalculatedExperience = (now) => {
+      const diff = now - START_DATE;
+      return {
+        years: Math.floor(diff / (1000 * 60 * 60 * 24 * 365)),
+        months: Math.floor(diff / (1000 * 60 * 60 * 24 * 30)) % 12,
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)) % 30,
+        hours: Math.floor(diff / (1000 * 60 * 60)) % 24,
+        minutes: Math.floor(diff / (1000 * 60)) % 60,
+        seconds: Math.floor(diff / 1000) % 60,
+      };
+    };
 
+    const target = getCalculatedExperience(new Date());
     let current = { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-    // Slow ramp-up animation (ease-in)
-    const rampInterval = setInterval(() => {
-      current.years = Math.min(current.years + 1, targetYears);
-      current.months = Math.min(current.months + 1, targetMonths);
-      current.days = Math.min(current.days + 1, targetDays);
-      current.hours = Math.min(current.hours + 2, targetHours); // faster for hours
-      current.minutes = Math.min(current.minutes + 5, targetMinutes); // faster for minutes
-      current.seconds = Math.min(current.seconds + 10, targetSeconds); // fastest for seconds
+    // Ramp-up animation (ease-in effect)[cite: 1]
+    rampInterval = setInterval(() => {
+      current.years = Math.min(current.years + 1, target.years);
+      current.months = Math.min(current.months + 1, target.months);
+      current.days = Math.min(current.days + 1, target.days);
+      current.hours = Math.min(current.hours + 2, target.hours);
+      current.minutes = Math.min(current.minutes + 5, target.minutes);
+      current.seconds = Math.min(current.seconds + 10, target.seconds);
 
       setExperience({ ...current });
 
-      // Once ramp-up reaches target → switch to normal ticking
+      // Target reach ayyaka normal 1 second ticking interval start chestham[cite: 1]
       if (
-        current.years === targetYears &&
-        current.months === targetMonths &&
-        current.days === targetDays &&
-        current.hours === targetHours &&
-        current.minutes === targetMinutes &&
-        current.seconds === targetSeconds
+        current.years === target.years &&
+        current.months === target.months &&
+        current.days === target.days &&
+        current.hours === target.hours &&
+        current.minutes === target.minutes &&
+        current.seconds === target.seconds
       ) {
         clearInterval(rampInterval);
 
-        // Normal ticking every second
-        setInterval(() => {
-          const now = new Date();
-          const diff = now - startDate;
-
-          const seconds = Math.floor(diff / 1000) % 60;
-          const minutes = Math.floor(diff / (1000 * 60)) % 60;
-          const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
-          const days = Math.floor(diff / (1000 * 60 * 60 * 24)) % 30;
-          const months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30)) % 12;
-          const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
-
-          setExperience({ years, months, days, hours, minutes, seconds });
+        tickInterval = setInterval(() => {
+          setExperience(getCalculatedExperience(new Date()));
         }, 1000);
       }
-    }, 150); // slower interval for smoother ramp-up
-  }, []);
+    }, 150);
+
+    // 2. Memory leaks lekunda Intervals clear chese Cleanup Function[cite: 1]
+    return () => {
+      if (rampInterval) clearInterval(rampInterval);
+      if (tickInterval) clearInterval(tickInterval);
+    };
+  }, []); // 3. START_DATE bayata undhi kabatti empty [] Dependency array pettina bug raadhu![cite: 1]
 
   return (
     <motion.section
@@ -97,56 +98,41 @@ export default function Hero() {
           Senior .NET Full Stack Developer
         </h2>
 
-        <p style={{ fontSize: "clamp(16px, 4vw, 20px)", lineHeight: "1.8", fontFamily: "monospace", color: "#00ffcc", textDecoration:"underline" }}>
-          <h2 style={{color: "#00ffcc"}}>{experience.years}y {experience.months}m {experience.days}d {experience.hours}h {experience.minutes}m{" "}
-          {experience.seconds}s</h2> of building scalable enterprise applications, APIs, workflow systems and real-time
-          business solutions.
-        </p>
+        <div style={{ fontSize: "clamp(16px, 4vw, 20px)", lineHeight: "1.8", fontFamily: "monospace", color: "#00ffcc" }}>
+          <h2 style={{ color: "#00ffcc", display: "inline" }}>
+            {experience.years}y {experience.months}m {experience.days}d {experience.hours}h {experience.minutes}m {experience.seconds}s
+          </h2>{" "}
+          of building scalable enterprise applications, APIs, workflow systems and real-time business solutions.
+        </div>
 
+        <div className="buttonContainer" style={{ marginTop: "20px" }}>
+          <button
+            className="buttonStyle"
+            onClick={() => {
+              document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
+            View Experience
+          </button>
 
+          <a
+            className="linkButtonStyle"
+            href="/pavan_resume_2026_may.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Resume
+          </a>
 
-<div className="buttonContainer">
-
-  <button
-    className="buttonStyle"
-    onClick={() => {
-      document
-        .getElementById("experience")
-        .scrollIntoView({ behavior: "smooth" });
-    }}
-  >
-    View Experience
-  </button>
-
-  <a
-    className="linkButtonStyle"
-    href="/pavan_resume_2026_may.pdf"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    View Resume
-  </a>
-
-  <a
-    href="/pavan_pf_history_epfo.pdf"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="linkButtonStyle"
-  >
-    View PF History
-  </a>
-
-</div>
-
-
-
-
-
-
-
-
-
-
+          <a
+            href="/pavan_pf_history_epfo.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="linkButtonStyle"
+          >
+            View PF History
+          </a>
+        </div>
       </div>
 
       <img
