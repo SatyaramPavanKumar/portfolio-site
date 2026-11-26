@@ -107,6 +107,7 @@ export default function Hero() {
 
         <div className="buttonContainer" style={{ marginTop: "20px" }}>
           <button
+           id="btnViewExperience"
             className="buttonStyle"
             onClick={() => {
               document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
@@ -116,8 +117,9 @@ export default function Hero() {
           </button>
 
           <a
+            id="resumeLink"
             className="linkButtonStyle"
-            href="/pavan_resume_2026_may.pdf"
+            href="/pavan_resume_2026_nov.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -125,6 +127,7 @@ export default function Hero() {
           </a>
 
           <a
+            id="pfHistoryLink"
             href="/pavan_pf_history_epfo.pdf"
             target="_blank"
             rel="noopener noreferrer"
