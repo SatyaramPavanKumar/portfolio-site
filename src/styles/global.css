@@ -11,15 +11,48 @@ body,
   min-height: 100%;
   scroll-behavior: smooth;
   overflow-x: hidden;
-  font-family: Arial, sans-serif;
-  background: #27ad85;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
+  background: var(--bg-main);
+  color: var(--text-body);
+  overflow-y: auto;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Custom themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  #root {
+    scroll-behavior: auto;
+  }
 }

@@ -1,9 +1,12 @@
+import ThemeSwitcher from "../ThemeSwitcher";
 import "../../styles/navbar.css";
 
 export default function Navbar() {
   return (
     <nav className="navbar">
-      <div className="logo">Pavan</div>
+      <a href="#hero" className="logo">
+        Pavan
+      </a>
 
       <ul className="nav-links">
         <li><a href="#hero">Home</a></li>
@@ -14,6 +17,8 @@ export default function Navbar() {
         <li><a href="#interests">Interests</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+
+      <ThemeSwitcher />
     </nav>
   );
 }

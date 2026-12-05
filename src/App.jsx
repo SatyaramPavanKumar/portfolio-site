@@ -1,3 +1,6 @@
+import { ThemeProvider } from "./themes/ThemeProvider";
+import ThemeBackground from "./components/ThemeBackground";
+
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 
@@ -9,28 +12,30 @@ import Projects from "./components/sections/Projects";
 import Interests from "./components/sections/Interests";
 import Contact from "./components/sections/Contact";
 
-
+import "./styles/themes.css";
 import "./styles/global.css";
 
 function App() {
   return (
-    <>
-      <Navbar />
+    <ThemeProvider>
+      <ThemeBackground />
 
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Interests />
-        <Contact />
-      </main>
+      <div className="app-shell">
+        <Navbar />
 
-      <Footer />
-    </>
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Experience />
+          <Projects />
+          <Interests />
+          <Contact />
+        </main>
 
-    
+        <Footer />
+      </div>
+    </ThemeProvider>
   );
 }
 

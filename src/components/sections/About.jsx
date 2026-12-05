@@ -1,67 +1,68 @@
 import "../../styles/about.css";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 export default function About() {
   return (
-    <motion.section id="about"
-        className="about-section"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.7 }}>
-      <h2  className="about-title">Professional Summary</h2>
+    <Motion.section
+      id="about"
+      className="about-section"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7 }}
+    >
+      <h2 className="about-title">Professional Summary</h2>
 
       <div className="about-container">
         <div className="about-content">
           <p>
-            Senior .NET Developer with 5 years of experience in designing,
-            developing, and maintaining scalable enterprise web applications
-            using C#, ASP.NET Core, ASP.NET MVC, Web API, Entity Framework,
-            and SQL Server / Oracle.
+            .NET Full Stack Developer with 4.5+ years of experience designing,
+            developing, and maintaining enterprise web applications for
+            government and defence organizations.
           </p>
 
           <p>
-            Strong experience in end-to-end application delivery including
-            requirement analysis, system design, API architecture,
-            database schema design, performance optimization,
-            and IIS deployment.
+            Experienced in ASP.NET Core (3.0/8.0), ASP.NET MVC/Web Forms
+            (4.8/3.5), C#, SQL Server, REST APIs, GraphQL, Webhooks, SignalR,
+            OAuth2, and JWT-based security implementations.
           </p>
 
           <p>
-            Hands-on exposure to module-level architecture decisions,
-            code reviews, client interactions, and technical solution
-            planning for enterprise-grade government and high-security applications.
+            Proven ability to deliver workflow-driven applications, complex
+            third-party government and vendor integrations (IGRS, ArcGIS,
+            Aadhaar, NPCI, CDAC SMS), OWASP/ZAP security hardening, production
+            support, and business-critical solutions in high-security
+            environments.
           </p>
 
           <p>
-            Currently expanding expertise in Angular, React.js,
-            Docker, Kubernetes fundamentals, and CI/CD practices
-            to support cloud-ready and containerized deployments.
+            <strong>Education:</strong> B.Sc. in Electronics and Computers –
+            Krishna University (2022).
           </p>
         </div>
 
         <div className="about-highlights">
           <div className="highlight-card">
-            <h3>5 Years</h3>
+            <h3>4.5+ Years</h3>
             <p>Enterprise Experience</p>
           </div>
 
           <div className="highlight-card">
-            <h3>.NET Expert</h3>
-            <p>Backend + Full Stack</p>
+            <h3>.NET Full Stack</h3>
+            <p>ASP.NET Core &amp; Web Forms</p>
           </div>
 
           <div className="highlight-card">
-            <h3>Architecture</h3>
-            <p>Scalable System Design</p>
+            <h3>API &amp; Security</h3>
+            <p>OAuth2, JWT &amp; OWASP</p>
           </div>
 
           <div className="highlight-card">
-            <h3>Cloud Ready</h3>
-            <p>CI/CD + Containers</p>
+            <h3>Gov &amp; Defence</h3>
+            <p>APCRDA, Indian Navy &amp; ESIC</p>
           </div>
         </div>
       </div>
-    </motion.section>
+    </Motion.section>
   );
 }

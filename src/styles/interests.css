@@ -1,41 +1,51 @@
 .interests-section {
   min-height: 100vh;
   padding: 100px 40px;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  color: white;
+  background: var(--bg-secondary-tint);
+  color: var(--text-body);
+  border-top: 1px solid var(--border-color);
 }
 
 .interests-title {
   text-align: center;
-  font-size: 42px;
-  margin-bottom: 60px;
-  color: white;
+  font-size: 40px;
+  margin-bottom: 54px;
+  color: var(--text-heading);
   text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 8px;
 }
 
 .interests-grid {
+  max-width: 1200px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
 }
 
 .interest-card {
   padding: 28px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(6px);
-  transition: all 0.3s ease;  
-  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.interest-card:hover {
+  box-shadow: var(--card-hover-shadow);
 }
 
 .interest-card h3 {
-  color: #60a5fa;
-  margin-bottom: 14px;
+  color: var(--color-accent);
+  margin-bottom: 12px;
 }
 
 .interest-card p {
-  line-height: 1.8;
+  line-height: 1.75;
+  color: var(--text-body);
 }
 
 @media (max-width: 768px) {

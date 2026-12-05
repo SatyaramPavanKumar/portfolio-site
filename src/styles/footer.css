@@ -1,17 +1,19 @@
 .footer {
-  padding: 50px 20px;
-  background: #020617;
-  color: white;
+  padding: 48px 20px;
+  background: var(--bg-footer);
+  color: var(--text-body);
+  border-top: 1px solid var(--border-color);
   text-align: center;
 }
 
 .footer-content h3 {
-  font-size: 28px;
-  margin-bottom: 10px;
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: var(--text-heading);
 }
 
 .footer-content p {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   line-height: 1.6;
 }
 
@@ -24,16 +26,19 @@
 }
 
 .footer-links a {
-  color: #60a5fa;
+  color: var(--color-accent);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a:focus-visible {
   text-decoration: underline;
+  outline: none;
 }
 
 .copyright {
-  margin-top: 20px;
+  margin-top: 18px;
   font-size: 14px;
-  color: #94a3b8;
+  color: var(--text-muted);
 }

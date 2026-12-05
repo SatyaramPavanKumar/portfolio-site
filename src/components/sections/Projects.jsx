@@ -1,84 +1,87 @@
 import "../../styles/projects.css";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const projects = [
   {
-    title: "APCRDA Urban Planning System",
+    title: "APCRDA Enterprise Portals & API Integration",
     duration: "Apr 2025 - Present",
-    role: "Senior Software Developer",
+    role: "Entro Labs IT Solutions Pvt Ltd — Client: APCRDA",
     points: [
-      "Designed module workflows and database structures",
-      "Optimized SQL queries and reduced downtime by 15%",
-      "Handled client discussions and technical solution planning",
-      "Worked on ASP.NET Framework and .NET Core modules"
-    ]
+      "Engineered and maintained mission-critical APCRDA portals and dedicated portals (such as Careers) using ASP.NET Core, ASP.NET Framework (MVC / Web Forms), C#, Razor Pages, SQL Server, and Entity Framework.",
+      "Migrated outbound vendor API authentication from legacy static keys to time-limited OAuth2 and JWT Bearer token protocols for cross-system data exchange.",
+      "Spearheaded application hardening and vulnerability remediation during OWASP/ZAP security audits (session management, anti-forgery tokens, captcha validation, CSP headers).",
+      "Integrated IGRS, ArcGIS, Aadhaar, NPCI, and CDAC SMS APIs, executing SQL Server data reconciliation, REST/SOAP schema validation, and automated retry handling for production API failures.",
+      "Deployed and configured applications on IIS (Application Pools, domain identities) and translated Government Orders (GOs) into technical workflows with stakeholders.",
+    ],
   },
   {
-    title: "Navy Mail Management System",
+    title: "Indian Navy NOC Management & Mail Management System (MMS)",
     duration: "Aug 2024 - Apr 2025",
-    role: "Senior Software Developer",
+    role: "ACS Technologies Limited — Client: Navy Headquarters",
     points: [
-      "Built SignalR-based real-time notification system",
-      "Implemented live mail and toaster alerts",
-      "Led technical solution discussions",
-      "Managed MMS and NOC Passport modules"
-    ]
+      "Developed a role-based NOC Management System with dynamic approval hierarchy generation based on department and designation.",
+      "Implemented multi-level approval workflows, real-time approval status tracking, officer delegation during unavailability, and digitally signed approval documents.",
+      "Built real-time mail notifications and live alerts using SignalR in the Mail Management System (MMS).",
+      "Enhanced Inbox, Reply-All, and file-sharing modules for inter-unit communication and digital document management.",
+    ],
   },
-{
-  title: "Quality Control (QC)",
-  duration: "Apr 2024 - Apr 2024",
-  role: "Software Developer",
-  points: [
-    "Developed a dynamic QC workflow system.",
-    "Implemented hierarchical data flow using parent-child relationships.",
-    "Enabled inspectors to redirect queries to relevant departments and officers.",
-    "Built role-based status tracking and workflow history modules.",
-    "Reduced manual ticket handling through automated workflow management."
-  ]
-},  {
-    title: "ESIC Recovery Modules",
-    duration: "Jun 2022 - Apr 2023",
-    role: "Senior Software Developer",
+  {
+    title: "Naval Dockyard Management System",
+    duration: "Apr 2023 - Apr 2024",
+    role: "Siyanda Info Tech — Client: Naval Dockyard",
     points: [
-      "Developed and maintained recovery modules using ASP.NET 3.5, C#, and Visual Studio 2008.",
-      "Supported high-availability ESIC applications with reliable system performance.",
-      "Enhanced application features, performance, and system stability through regular updates.",
-      "Performed debugging, issue fixing, and application maintenance."
-    ]
-  }
+      "Developed and maintained core operations modules supporting ship maintenance, inspections, work planning, and material management in a large-scale Wipro-built application.",
+      "Independently delivered workflow enhancements, business process automation, and complex enterprise reporting solutions using Crystal Reports and ADO.NET.",
+      "Designed and developed MIS reports, work assignment workflows, approval processes, and operational dashboards across multiple departments.",
+      "Provided production support, bug fixes, performance tuning, and client-driven change implementations.",
+    ],
+  },
+  {
+    title: "ESIC Recovery Module",
+    duration: "Jun 2022 - Jan 2023",
+    role: "GVR Info Systems — Client: Employees' State Insurance Corporation (ESIC)",
+    points: [
+      "Maintained and enhanced the ESIC Recovery Module using ASP.NET Web Forms (.NET Framework 3.5), C#, SQL Server, and IIS.",
+      "Debugged and resolved application issues, supporting business workflow improvements and system stability in a government-sector environment.",
+      "Implemented minor feature enhancements and change requests in collaboration with senior developers.",
+    ],
+  },
 ];
 
 export default function Projects() {
   return (
-<motion.section
-  id="projects"
-  className="projects-section"
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.2 }}
-  transition={{ duration: 0.7 }}
->      <h2 style={{ color:"#FFFFFF", textDecoration:"underline" }}>Featured Enterprise Projects</h2>
+    <Motion.section
+      id="projects"
+      className="projects-section"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7 }}
+    >
+      <h2 className="projects-title">Featured Enterprise Projects</h2>
 
-      {projects.map((project, index) => (
-        <motion.div 
-        className="project-card" 
-  whileHover={{
-    y: -10,
-    scale: 1.02,
-    boxShadow: "0 16px 32px rgba(0,0,0,0.3)"
-  }}
-  transition={{ duration: 0.25 }}>
-          <h3>{project.title}</h3>
-          <p><strong>{project.duration}</strong></p>
-          <p>{project.role}</p>
+      <div className="projects-list">
+        {projects.map((project, index) => (
+          <Motion.div
+            key={index}
+            className="project-card"
+            whileHover={{ y: -8 }}
+            transition={{ duration: 0.25 }}
+          >
+            <h3>{project.title}</h3>
+            <p className="project-duration">
+              <strong>{project.duration}</strong>
+            </p>
+            <p className="project-role">{project.role}</p>
 
-          <ul>
-            {project.points.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
-        </motion.div>
-      ))}
-  </motion.section>
+            <ul>
+              {project.points.map((point, i) => (
+                <li key={i}>{point}</li>
+              ))}
+            </ul>
+          </Motion.div>
+        ))}
+      </div>
+    </Motion.section>
   );
 }

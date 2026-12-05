@@ -1,67 +1,79 @@
 import "../../styles/skills.css";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
+
 const skillCategories = [
   {
     title: "Programming Languages",
-    skills: "C#, JavaScript, SQL (T-SQL, PL/SQL)",
+    skills: "C#, JavaScript (ES6+), TypeScript, SQL (T-SQL)",
   },
   {
     title: "Web Frameworks & Tech",
-    skills: "ASP.NET Core, ASP.NET 4.8/3.5, SignalR, Entity Framework, LINQ",
+    skills:
+      "ASP.NET Core (3.0/8.0), ASP.NET MVC/Web Forms (4.8/3.5), SignalR, Entity Framework Core, ADO.NET, LINQ",
   },
   {
     title: "Front-End Development",
-    skills: "HTML5, CSS3, Bootstrap, jQuery, Ajax, Razor Pages, Angular (Learning), React.js (Learning)",
+    skills: "React.js, HTML5, CSS3, Bootstrap, jQuery, Ajax, Razor Pages",
+  },
+  {
+    title: "API & Security",
+    skills:
+      "RESTful APIs, GraphQL, Webhooks, OAuth2, JWT Authentication, OWASP Compliance",
   },
   {
     title: "Databases",
-    skills: "MSSQL, Oracle SQL",
-  },
-  {
-    title: "API Development",
-    skills: "RESTful APIs, WebHooks, SOAP Web Services",
+    skills:
+      "Microsoft SQL Server (MSSQL, Stored Procedures, Views, Joins, Indexing)",
   },
   {
     title: "IDE",
     skills: "Visual Studio (2008, 2015, 2022)",
   },
   {
-    title: "Deployment & Hosting",
-    skills: "IIS, Git, TFS, CI/CD, Docker, Kubernetes",
+    title: "Version Control & CI/CD",
+    skills:
+      "Git (branching, merging, conflict resolution), GitLab (YAML scripting for CI/CD pipelines)",
   },
   {
-    title: "Cloud & Tools",
-    skills: "Azure Fundamentals, Postman, Swagger, GitLab CI/CD",
+    title: "Deployment & Hosting",
+    skills: "IIS (Internet Information Services)",
+  },
+  {
+    title: "Developer Tools",
+    skills: "Postman, Swagger",
+  },
+  {
+    title: "Architecture & Design",
+    skills:
+      "N-Tier Architecture, Role-Based Access Control (RBAC), Workflow Automation, API Integration, Secure Coding Practices",
   },
 ];
 
 export default function Skills() {
   return (
-    <motion.section
-  id="skills"
-  className="skills-section"
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.2 }}
-  transition={{ duration: 0.7 }}
->
+    <Motion.section
+      id="skills"
+      className="skills-section"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7 }}
+    >
       <h2 className="skills-title">Technical Expertise</h2>
 
-      <motion.div 
-      className="skills-grid"
-      whileHover={{
-    y: -8,
-    scale: 1.02
-  }}
-  transition={{ duration: 0.2 }}
-      >
+      <div className="skills-grid">
         {skillCategories.map((item, index) => (
-          <div className="skill-card" key={index}>
+          <Motion.div
+            className="skill-card"
+            key={index}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.2 }}
+          >
             <h3>{item.title}</h3>
             <p>{item.skills}</p>
-          </div>
+          </Motion.div>
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </Motion.section>
   );
 }

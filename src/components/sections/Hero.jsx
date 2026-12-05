@@ -1,12 +1,16 @@
+import { useState, useEffect } from "react";
+import { motion as Motion } from "framer-motion";
 import profileimage from "../../assets/7.png";
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion"; // Motion import add chesam[cite: 1]
+import { useTheme } from "../../hooks/useTheme";
+import { THEME_IDS } from "../../themes/themeConfig";
 import "../../styles/hero.css";
 
-// 1. START_DATE ni Component Bayata declare cheyali (Static Reference)[cite: 1]
 const START_DATE = new Date("2022-06-06T10:56:01");
 
 export default function Hero() {
+  const { activeThemeId, theme, isAuto, istTimeLabel } = useTheme();
+  const isDoomsday = activeThemeId === THEME_IDS.DOOMSDAY;
+
   const [experience, setExperience] = useState({
     years: 0,
     months: 0,
@@ -20,7 +24,6 @@ export default function Hero() {
     let rampInterval = null;
     let tickInterval = null;
 
-    // Helper function to calculate exact difference[cite: 1]
     const getCalculatedExperience = (now) => {
       const diff = now - START_DATE;
       return {
@@ -36,7 +39,6 @@ export default function Hero() {
     const target = getCalculatedExperience(new Date());
     let current = { years: 0, months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-    // Ramp-up animation (ease-in effect)[cite: 1]
     rampInterval = setInterval(() => {
       current.years = Math.min(current.years + 1, target.years);
       current.months = Math.min(current.months + 1, target.months);
@@ -47,7 +49,6 @@ export default function Hero() {
 
       setExperience({ ...current });
 
-      // Target reach ayyaka normal 1 second ticking interval start chestham[cite: 1]
       if (
         current.years === target.years &&
         current.months === target.months &&
@@ -64,50 +65,50 @@ export default function Hero() {
       }
     }, 150);
 
-    // 2. Memory leaks lekunda Intervals clear chese Cleanup Function[cite: 1]
     return () => {
       if (rampInterval) clearInterval(rampInterval);
       if (tickInterval) clearInterval(tickInterval);
     };
-  }, []); // 3. START_DATE bayata undhi kabatti empty [] Dependency array pettina bug raadhu![cite: 1]
+  }, []);
 
   return (
-    <motion.section
+    <Motion.section
       id="hero"
+      className="hero-section"
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "120px 40px 60px",
-        background: "linear-gradient(135deg, #0f172a, #1e293b)",
-        color: "#60a5fa",
-        gap: "40px",
-      }}
     >
-      <div style={{ maxWidth: "600px", width: "100%", flex: 1 }}>
-        <h1 style={{ fontSize: "clamp(36px, 8vw, 64px)", marginBottom: "20px", lineHeight: "1.1", color: "#FFFFFF" }}>
-          Hi, I'm Satyaram Pavan Kumar Pothina
-        </h1>
-
-        <h2 style={{ fontSize: "clamp(20px, 5vw, 32px)", marginBottom: "20px", lineHeight: "1.3", color: "#FFFFFF" }}>
-          Senior .NET Full Stack Developer
-        </h2>
-
-        <div style={{ fontSize: "clamp(16px, 4vw, 20px)", lineHeight: "1.8", fontFamily: "monospace", color: "#00ffcc" }}>
-          <h2 style={{ color: "#00ffcc", display: "inline" }}>
-            {experience.years}y {experience.months}m {experience.days}d {experience.hours}h {experience.minutes}m {experience.seconds}s
-          </h2>{" "}
-          of building scalable enterprise applications, APIs, workflow systems and real-time business solutions.
+      <div className="hero-content">
+        <div className={`hero-status-pill ${isDoomsday ? "is-doomsday" : ""}`}>
+          <span className="hero-status-dot" aria-hidden="true" />
+          <span>
+            {theme.statusLabel}
+            {isAuto ? ` · ${istTimeLabel}` : " · MANUAL"}
+          </span>
         </div>
 
-        <div className="buttonContainer" style={{ marginTop: "20px" }}>
+        <h1 className="hero-heading">
+          Hi, I&apos;m Satyaram Pavan Kumar Pothina
+          {isDoomsday && <span className="terminal-cursor" aria-hidden="true" />}
+        </h1>
+
+        <h2 className="hero-role">.NET Full Stack Developer</h2>
+
+        <div className="hero-timer-block">
+          <span className="hero-timer-value">
+            {experience.years}y {experience.months}m {experience.days}d{" "}
+            {experience.hours}h {experience.minutes}m {experience.seconds}s
+          </span>{" "}
+          of designing, developing, and maintaining enterprise web applications,
+          workflow systems, and secure APIs for government and defence
+          organizations.
+        </div>
+
+        <div className="buttonContainer">
           <button
-           id="btnViewExperience"
+            id="btnViewExperience"
+            type="button"
             className="buttonStyle"
             onClick={() => {
               document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" });
@@ -138,17 +139,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <img
-        src={profileimage}
-        alt="pavan profile"
-        style={{
-          borderRadius: "20px",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
-          width: "100%",
-          maxWidth: "350px",
-          height: "auto",
-        }}
-      />
-    </motion.section>
+      <div className="hero-image-wrap">
+        <img src={profileimage} alt="Satyaram Pavan Kumar Pothina" className="hero-profile-img" />
+      </div>
+    </Motion.section>
   );
 }

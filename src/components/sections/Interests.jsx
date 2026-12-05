@@ -1,46 +1,54 @@
 import "../../styles/interests.css";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 const interests = [
   {
-    title: "Cloud & Azure Solutions",
-    description:
-      "Strong interest in designing cloud-ready applications using Azure services, scalable deployments, and enterprise-grade infrastructure.",
-  },
-  {
-    title: "Single Codebase Cross-Platform Development",
-    description:
-      "Passionate about building applications from a single codebase that seamlessly support iOS, Android, web, tablet, and desktop platforms.",
-  },
-  {
     title: "Security-Centric System Development",
     description:
-      "Highly interested in designing secure enterprise systems, access-controlled workflows, authentication modules, and mission-critical applications.",
+      "Focused on designing secure government and defence systems with OAuth2, JWT Bearer authentication, OWASP/ZAP compliance, and role-based access control (RBAC).",
   },
   {
-    title: "Enterprise Architecture",
+    title: "Government & Third-Party API Ecosystems",
     description:
-      "Focused on scalable module design, maintainable code structures, API-first architecture, and future-proof system design.",
+      "Experienced in integrating mission-critical external services (IGRS, ArcGIS, Aadhaar, NPCI, CDAC SMS) with strict schema validation, data reconciliation, and retry resilience.",
+  },
+  {
+    title: "Workflow & Real-Time Automation",
+    description:
+      "Passionate about multi-level approval engines, dynamic hierarchy routing, digital document signing, and SignalR-powered live notification systems.",
+  },
+  {
+    title: "Enterprise Architecture & Modernization",
+    description:
+      "Focused on N-Tier architecture, maintainable C# / ASP.NET Core modules, SQL Server indexing & query tuning, and modern React.js front-end integration.",
   },
 ];
 
 export default function Interests() {
   return (
-    <section id="interests" className="interests-section">
-      <h2 className="interests-title">Technical Interests & Future Focus</h2>
+    <Motion.section
+      id="interests"
+      className="interests-section"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7 }}
+    >
+      <h2 className="interests-title">Core Focus &amp; Engineering Interests</h2>
 
-      <motion.div
-       className="interests-grid"
-       whileHover={{ y: -8, scale: 1.02 }}
-       transition={{ duration: 0.2 }}
-        >
+      <div className="interests-grid">
         {interests.map((item, index) => (
-          <div className="interest-card" key={index}>
+          <Motion.div
+            className="interest-card"
+            key={index}
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.2 }}
+          >
             <h3>{item.title}</h3>
             <p>{item.description}</p>
-          </div>
+          </Motion.div>
         ))}
-      </motion.div>
-    </section>
+      </div>
+    </Motion.section>
   );
 }

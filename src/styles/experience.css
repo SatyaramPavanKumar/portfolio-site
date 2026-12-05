@@ -1,22 +1,25 @@
 .timeline-section {
   min-height: 100vh;
   padding: 100px 40px;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  color: white;
+  background: var(--bg-secondary-tint);
+  color: var(--text-body);
+  border-top: 1px solid var(--border-color);
 }
 
 .timeline-title {
   text-align: center;
-  font-size: 42px;
-  margin-bottom: 60px;
-     color: #ffffff;
-   text-decoration: underline;
+  font-size: 40px;
+  margin-bottom: 54px;
+  color: var(--text-heading);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 8px;
 }
 
 .timeline {
   position: relative;
   max-width: 900px;
-  margin: auto;
+  margin: 0 auto;
 }
 
 .timeline::before {
@@ -26,41 +29,72 @@
   top: 0;
   width: 4px;
   height: 100%;
-  background: #3b82f6;
+  background: var(--timeline-line);
+  border-radius: 999px;
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 50px;
+  margin-bottom: 36px;
   padding-left: 60px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
 }
 
 .timeline-dot {
   position: absolute;
-  left: 10px;
-  top: 10px;
+  left: 11px;
+  top: 14px;
   width: 22px;
   height: 22px;
-  background: #60a5fa;
+  background: var(--color-primary);
+  border: 3px solid var(--bg-card);
   border-radius: 50%;
-  box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+  box-shadow: var(--dot-glow);
 }
 
 .timeline-content {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
   padding: 24px;
   border-radius: 16px;
-  backdrop-filter: blur(6px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: var(--card-backdrop);
+  -webkit-backdrop-filter: var(--card-backdrop);
+  box-shadow: var(--card-shadow);
+}
+
+.timeline-content:hover {
+  box-shadow: var(--card-hover-shadow);
 }
 
 .timeline-content h3 {
-  margin-bottom: 10px;
-  color: #60a5fa;
+  margin-bottom: 8px;
+  color: var(--color-accent);
 }
 
 .timeline-content h4 {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  color: var(--text-heading);
+  font-size: 18px;
+}
+
+.timeline-role {
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 4px;
+}
+
+.timeline-client {
+  color: var(--text-body);
+  margin-bottom: 8px;
+}
+
+.timeline-stack {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
 @media (max-width: 768px) {
@@ -70,5 +104,9 @@
 
   .timeline-title {
     font-size: 32px;
+  }
+
+  .timeline-item {
+    padding-left: 48px;
   }
 }

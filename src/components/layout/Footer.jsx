@@ -4,9 +4,9 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <h3>Pavan</h3>
-        <p>Senior .NET Full Stack Developer</p>
-        <p>Building scalable enterprise solutions with passion.</p>
+        <h3>Satyaram Pavan Kumar Pothina</h3>
+        <p>.NET Full Stack Developer</p>
+        <p>Delivering secure, workflow-driven enterprise solutions for government and defence organizations.</p>
 
         <div className="footer-links">
           <a
@@ -25,13 +25,13 @@ export default function Footer() {
             LinkedIn
           </a>
 
-          <a href="mailto:Satyaram.9021@gmail.com">
+          <a href="mailto:satyaram.9021@gmail.com">
             Email
           </a>
         </div>
 
         <p className="copyright">
-          © 2026 Pavan. All rights reserved.
+          © 2026 Satyaram Pavan Kumar Pothina. All rights reserved.
         </p>
       </div>
     </footer>
