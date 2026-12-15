@@ -64,3 +64,28 @@
     font-size: 32px;
   }
 }
+
+
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  align-items: start;
+  width: 100%;
+}
+
+.contact-links a {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+  .contact-links {
+    gap: 8px;
+  }
+
+  .contact-links a {
+    font-size: 12px;
+  }
+}

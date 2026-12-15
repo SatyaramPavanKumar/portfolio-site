@@ -60,6 +60,7 @@ export default function ThemeBackground() {
       {activeThemeId === THEME_IDS.GOLDEN && (
         <>
           <div className="golden-sun-glow" />
+          <div className="desert-wind-veil" />
           <div className="particle-layer">
             {GOLDEN_PARTICLES.map((p, index) => (
               <span
@@ -82,15 +83,16 @@ export default function ThemeBackground() {
       {activeThemeId === THEME_IDS.ARCTIC && (
         <>
           <div className="arctic-aurora-glow" />
+          <div className="arctic-snowstorm-gust" />
           <div className="particle-layer">
             {ARCTIC_FLAKES.map((flake, index) => (
               <span
                 key={index}
-                className="arctic-flake"
+                className={`arctic-flake ${index % 3 === 0 ? "is-lego-crystal" : ""}`}
                 style={{
                   left: flake.left,
-                  width: `${flake.size}px`,
-                  height: `${flake.size}px`,
+                  width: `${index % 3 === 0 ? flake.size + 4 : flake.size}px`,
+                  height: `${index % 3 === 0 ? flake.size + 4 : flake.size}px`,
                   animationDelay: flake.delay,
                   animationDuration: flake.duration,
                   "--drift": flake.drift,

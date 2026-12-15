@@ -14,22 +14,22 @@
 }
 
 /* ===========================
-   Golden Horizon Animations
+   Golden Arrakis Desert Animations
    =========================== */
 .theme-bg--golden .theme-bg-gradient {
   background: linear-gradient(
-    125deg,
-    rgba(255, 248, 237, 0.96) 0%,
-    rgba(255, 232, 194, 0.72) 48%,
-    rgba(255, 214, 153, 0.52) 100%
+    135deg,
+    rgba(26, 16, 10, 0.98) 0%,
+    rgba(48, 26, 14, 0.92) 48%,
+    rgba(88, 41, 16, 0.78) 100%
   );
   background-size: 200% 200%;
-  animation: sunriseShift 22s ease-in-out infinite alternate;
+  animation: sunriseShift 24s ease-in-out infinite alternate;
 }
 
 .golden-sun-glow {
   position: absolute;
-  top: -18%;
+  top: -16%;
   right: -10%;
   width: 55vw;
   height: 55vw;
@@ -38,19 +38,29 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 159, 67, 0.22) 0%,
-    rgba(255, 232, 194, 0.12) 45%,
-    transparent 72%
+    rgba(242, 133, 34, 0.18) 0%,
+    rgba(200, 90, 23, 0.1) 45%,
+    transparent 74%
   );
-  animation: sunPulse 10s ease-in-out infinite alternate;
+  animation: sunPulse 12s ease-in-out infinite alternate;
+}
+
+.desert-wind-veil {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(ellipse at 25% 40%, rgba(229, 169, 76, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 70%, rgba(200, 90, 23, 0.09) 0%, transparent 52%);
+  animation: desertWindDrift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 
 .golden-particle {
   position: absolute;
   bottom: -24px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 159, 67, 0.75), rgba(231, 111, 0, 0.18));
-  box-shadow: 0 0 10px rgba(255, 159, 67, 0.35);
+  background: radial-gradient(circle, rgba(250, 240, 225, 0.78), rgba(229, 169, 76, 0.35));
+  box-shadow: 0 0 10px rgba(242, 133, 34, 0.4);
   opacity: 0;
   animation-name: floatGolden;
   animation-timing-function: ease-in-out;
@@ -78,32 +88,43 @@
   }
 }
 
-@keyframes floatGolden {
+@keyframes desertWindDrift {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.8);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.55;
-  }
-  80% {
-    opacity: 0.35;
+    transform: translate3d(-2%, 0, 0);
+    opacity: 0.65;
   }
   100% {
-    transform: translate3d(var(--drift, 16px), -105vh, 0) scale(1.15);
+    transform: translate3d(2%, -1%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes floatGolden {
+  0% {
+    transform: translate3d(-24px, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.62;
+  }
+  80% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 16px) + 64px), -105vh, 0) scale(1.1);
     opacity: 0;
   }
 }
 
 /* ===========================
-   Arctic Frost Animations
+   LEGO Arctic Expedition Snow & Storm Effects
    =========================== */
 .theme-bg--arctic .theme-bg-gradient {
   background: linear-gradient(
     135deg,
-    rgba(240, 249, 255, 0.96) 0%,
-    rgba(223, 243, 255, 0.85) 50%,
-    rgba(186, 230, 253, 0.55) 100%
+    rgba(235, 247, 255, 0.96) 0%,
+    rgba(214, 238, 255, 0.88) 52%,
+    rgba(186, 230, 253, 0.58) 100%
   );
   background-size: 200% 200%;
   animation: frostDrift 20s ease-in-out infinite alternate;
@@ -127,17 +148,41 @@
   animation: sunPulse 12s ease-in-out infinite alternate;
 }
 
+.arctic-snowstorm-gust {
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 28%,
+    rgba(186, 230, 253, 0.24) 50%,
+    rgba(255, 255, 255, 0.26) 72%,
+    transparent 100%
+  );
+  opacity: 0;
+  animation: snowstormGust 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 .arctic-flake {
   position: absolute;
   top: -20px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(56, 189, 248, 0.5));
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96), rgba(56, 189, 248, 0.52));
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.35);
   opacity: 0;
   animation-name: fallArctic;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
+}
+
+.arctic-flake.is-lego-crystal {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(14, 165, 233, 0.55);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
+  animation-name: fallArcticCrystal;
 }
 
 @keyframes frostDrift {
@@ -149,19 +194,56 @@
   }
 }
 
+@keyframes snowstormGust {
+  0%,
+  58%,
+  100% {
+    transform: translate3d(-25%, -4%, 0);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.45;
+  }
+  78% {
+    transform: translate3d(18%, 4%, 0);
+    opacity: 0.55;
+  }
+  88% {
+    transform: translate3d(32%, 6%, 0);
+    opacity: 0;
+  }
+}
+
 @keyframes fallArctic {
   0% {
     transform: translate3d(0, -10px, 0);
     opacity: 0;
   }
   15% {
-    opacity: 0.72;
+    opacity: 0.78;
   }
   85% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   100% {
     transform: translate3d(var(--drift, 14px), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes fallArcticCrystal {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.82;
+  }
+  85% {
+    opacity: 0.64;
+  }
+  100% {
+    transform: translate3d(var(--drift, 14px), 105vh, 0) rotate(180deg);
     opacity: 0;
   }
 }
@@ -266,7 +348,9 @@
 @media (prefers-reduced-motion: reduce) {
   .theme-bg-gradient,
   .golden-sun-glow,
+  .desert-wind-veil,
   .arctic-aurora-glow,
+  .arctic-snowstorm-gust,
   .doomsday-fog,
   .golden-particle,
   .arctic-flake,

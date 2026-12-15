@@ -40,7 +40,7 @@ function AutoIcon() {
 const THEME_OPTIONS = [
   {
     id: THEME_IDS.GOLDEN,
-    label: "Golden",
+    label: "Dune",
     fullName: THEME_CONFIG[THEME_IDS.GOLDEN].name,
     schedule: THEME_CONFIG[THEME_IDS.GOLDEN].scheduleLabel,
     renderIcon: () => <SunIcon />,

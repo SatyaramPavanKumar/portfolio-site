@@ -1,4 +1,6 @@
 .hero-section {
+  position: relative;
+  overflow: hidden;
   min-height: 100vh;
   display: flex;
   flex-wrap: wrap;
@@ -11,9 +13,19 @@
 }
 
 .hero-content {
+  position: relative;
+  z-index: 2;
   max-width: 640px;
   width: 100%;
   flex: 1 1 380px;
+}
+
+.hero-section.is-golden .hero-content {
+  text-shadow: 0 2px 14px rgba(15, 7, 3, 0.72);
+}
+
+.hero-section.is-golden .hero-heading {
+  text-shadow: 0 4px 22px rgba(15, 7, 3, 0.85);
 }
 
 .hero-status-pill {
@@ -33,6 +45,18 @@
   box-shadow: var(--card-shadow);
   backdrop-filter: var(--card-backdrop);
   -webkit-backdrop-filter: var(--card-backdrop);
+}
+
+.hero-section.is-golden .hero-status-pill {
+  background: rgba(26, 16, 10, 0.78);
+  color: var(--color-primary);
+  box-shadow: 0 8px 20px rgba(10, 5, 2, 0.55);
+}
+
+.hero-section.is-golden .hero-profile-img {
+  box-shadow:
+    0 20px 44px rgba(10, 5, 2, 0.78),
+    0 0 28px rgba(229, 169, 76, 0.16);
 }
 
 .hero-status-pill.is-doomsday {
@@ -122,6 +146,8 @@
 }
 
 .hero-image-wrap {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: center;
   flex: 0 1 350px;

@@ -14,6 +14,7 @@ import Contact from "./components/sections/Contact";
 
 import "./styles/themes.css";
 import "./styles/global.css";
+import "./styles/arcticExpedition.css";
 
 function App() {
   return (

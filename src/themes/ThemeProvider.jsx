@@ -27,7 +27,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-theme", activeThemeId);
-    root.style.colorScheme = activeThemeId === THEME_IDS.DOOMSDAY ? "dark" : "light";
+    root.style.colorScheme = activeThemeId === THEME_IDS.ARCTIC ? "light" : "dark";
   }, [activeThemeId]);
 
   const setThemeMode = useCallback((nextMode) => {

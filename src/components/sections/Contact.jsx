@@ -28,50 +28,36 @@ export default function Contact() {
           <strong>Notice Period:</strong> 90 Days (Negotiable)
         </p>
 
-        <p>
-          <strong>Address:</strong>
-          <br />
-          5-6-59/32-5 Rajeev Sharma Nagar,
-          <br />
-          Chitti Nagar, Vijayawada - 520001
-        </p>
 
-        <p>
-          <strong>Naukri:</strong>
-          <br />
-          <a
-            href="https://www.naukri.com/mnjuser/profile?id=&altresid"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View Naukri Profile
-          </a>
-        </p>
+        <div className="contact-links">
+          <div>
+            <strong>LinkedIn:</strong>
+            <br />
+            <a href="https://www.linkedin.com/in/satya-ram-5a0b7a1b8/"
+              target="_blank" rel="noreferrer">
+              View LinkedIn
+            </a>
+          </div>
 
-        <p>
-          <strong>LinkedIn:</strong>
-          <br />
-          <a
-            href="https://www.linkedin.com/in/satya-ram-5a0b7a1b8/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View LinkedIn
-          </a>
-        </p>
+          <div>
+            <strong>Naukri:</strong>
+            <br />
+            <a href="https://www.naukri.com/mnjuser/profile?id=&altresid"
+              target="_blank" rel="noreferrer">
+              View Naukri Profile
+            </a>
+          </div>
 
-        <p>
-          <strong>GitHub:</strong>
-          <br />
-          <a
-            className="url-color"
-            href="https://github.com/SatyaramPavanKumar"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View GitHub
-          </a>
-        </p>
+          <div>
+            <strong>GitHub:</strong>
+            <br />
+            <a href="https://github.com/SatyaramPavanKumar"
+              target="_blank" rel="noreferrer">
+              View GitHub
+            </a>
+          </div>
+        </div>
+
       </div>
     </Motion.section>
   );

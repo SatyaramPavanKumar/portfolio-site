@@ -1,0 +1,614 @@
+.arctic-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ===========================
+   Polar Sky, Sun & Atmospheric Fog
+   =========================== */
+.arctic-sky-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(191, 229, 255, 0.92) 0%,
+    rgba(224, 242, 254, 0.9) 42%,
+    rgba(240, 249, 255, 0.94) 78%,
+    rgba(235, 247, 255, 0.98) 100%
+  );
+}
+
+.arctic-polar-sun {
+  position: absolute;
+  top: 10%;
+  right: 16%;
+  width: clamp(110px, 14vw, 200px);
+  height: clamp(110px, 14vw, 200px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(186, 230, 253, 0.55) 45%,
+    rgba(56, 189, 248, 0.14) 72%,
+    transparent 85%
+  );
+  box-shadow: 0 0 70px rgba(125, 211, 252, 0.55);
+  animation: polarSunPulse 11s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.arctic-fog-layer {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(224, 242, 254, 0.25) 55%,
+    transparent 78%
+  );
+  will-change: transform, opacity;
+}
+
+.arctic-fog-layer--1 {
+  bottom: 22%;
+  height: 160px;
+  animation: arcticFogDrift 22s ease-in-out infinite alternate;
+}
+
+.arctic-fog-layer--2 {
+  bottom: 14%;
+  height: 120px;
+  opacity: 0.7;
+  animation: arcticFogDrift 16s ease-in-out infinite alternate-reverse;
+}
+
+/* ===========================
+   LEGO Brick Mountain & Terrain Layers
+   =========================== */
+.arctic-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 102%;
+  margin-left: -1%;
+  display: block;
+}
+
+.arctic-mountains-far {
+  height: 46%;
+  z-index: 1;
+}
+
+.arctic-mountains-mid {
+  height: 36%;
+  z-index: 2;
+}
+
+.arctic-terrain-front {
+  height: 22%;
+  z-index: 4;
+}
+
+/* ===========================
+   Research Station & Explorer Minifig
+   =========================== */
+.arctic-basecamp-wrap {
+  position: absolute;
+  right: 4%;
+  bottom: 8.5%;
+  width: min(44vw, 460px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.arctic-basecamp-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 20px rgba(11, 37, 69, 0.14));
+}
+
+.station-beacon-led {
+  fill: #F97316;
+  animation: stationBeaconBlink 2.2s ease-in-out infinite;
+}
+
+.arctic-explorer-minifig {
+  animation: minifigBob 3.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.minifig-scanner-arm {
+  transform-origin: 2px 22px;
+  animation: scannerWave 3.8s ease-in-out infinite;
+}
+
+/* ===========================
+   LEGO Expedition Vehicle Track
+   =========================== */
+.arctic-rover-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4.5%;
+  height: 96px;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.arctic-rover-mover {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 175px;
+  height: 82px;
+  animation: expeditionTraverse 28s linear infinite;
+  will-change: transform, opacity;
+}
+
+.arctic-rover-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 8px 14px rgba(11, 37, 69, 0.22));
+}
+
+.rover-chassis-bounce {
+  animation: vehicleBounce 0.75s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.rover-wheel {
+  animation: wheelSpin 1.3s linear infinite;
+  will-change: transform;
+}
+
+.rover-snow-puff {
+  position: absolute;
+  bottom: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92), rgba(186, 230, 253, 0.35));
+  animation: snowTrailPuff 0.9s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.rover-snow-puff--1 {
+  left: -10px;
+  width: 14px;
+  height: 14px;
+  animation-delay: 0s;
+}
+
+.rover-snow-puff--2 {
+  left: -22px;
+  width: 10px;
+  height: 10px;
+  animation-delay: 0.3s;
+}
+
+.rover-snow-puff--3 {
+  left: -32px;
+  width: 8px;
+  height: 8px;
+  animation-delay: 0.6s;
+}
+
+/* ===========================
+   Hero Readability Under Arctic Theme
+   =========================== */
+.hero-section.is-arctic .hero-content {
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+}
+
+.hero-section.is-arctic .hero-status-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #BAE6FD, 0 8px 18px rgba(11, 37, 69, 0.08);
+}
+
+.hero-section.is-arctic .hero-profile-img {
+  border-radius: 14px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 7px 0 #93D5FA, 0 16px 32px rgba(11, 37, 69, 0.16);
+}
+
+/* =========================================================
+   LEGO BRICK UI TRANSFORMATION (STRICTLY [data-theme="arctic"])
+   ========================================================= */
+[data-theme="arctic"] .buttonStyle,
+[data-theme="arctic"] .linkButtonStyle {
+  border-radius: 8px;
+  border-width: 2px;
+  box-shadow: 0 4px 0 #7DD3FC;
+}
+
+[data-theme="arctic"] .buttonStyle {
+  box-shadow: 0 4px 0 #0369A1;
+}
+
+[data-theme="arctic"] .buttonStyle:hover,
+[data-theme="arctic"] .linkButtonStyle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0369A1, 0 12px 24px rgba(14, 165, 233, 0.25);
+}
+
+[data-theme="arctic"] .buttonStyle:active,
+[data-theme="arctic"] .linkButtonStyle:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0369A1;
+}
+
+/* Shared LEGO Stud Top Strip for Cards */
+[data-theme="arctic"] .highlight-card,
+[data-theme="arctic"] .skill-card,
+[data-theme="arctic"] .timeline-content,
+[data-theme="arctic"] .project-card,
+[data-theme="arctic"] .interest-card,
+[data-theme="arctic"] .contact-card {
+  position: relative;
+  border-radius: 10px;
+  border-width: 2px;
+  padding-top: 32px;
+}
+
+[data-theme="arctic"] .highlight-card::before,
+[data-theme="arctic"] .skill-card::before,
+[data-theme="arctic"] .timeline-content::before,
+[data-theme="arctic"] .project-card::before,
+[data-theme="arctic"] .interest-card::before,
+[data-theme="arctic"] .contact-card::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  right: 18px;
+  height: 8px;
+  background-image: radial-gradient(circle at 12px 6px, rgba(147, 213, 250, 0.95) 0, rgba(147, 213, 250, 0.95) 7px, transparent 8px);
+  background-size: 32px 8px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+/* About: Block-inspired cards with crisp LEGO stud details */
+[data-theme="arctic"] .highlight-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+  border-color: #93D5FA;
+}
+
+/* Skills: Colorful LEGO Bricks with Strong Contrast */
+[data-theme="arctic"] .skill-card:nth-child(6n + 1) {
+  background: #FFFFFF;
+  border-color: #93D5FA;
+  box-shadow: 0 6px 0 #BAE6FD, 0 12px 24px rgba(11, 37, 69, 0.09);
+}
+
+[data-theme="arctic"] .skill-card:nth-child(6n + 2) {
+  background: #E0F2FE;
+  border-color: #7DD3FC;
+  box-shadow: 0 6px 0 #7DD3FC, 0 12px 24px rgba(11, 37, 69, 0.09);
+}
+
+[data-theme="arctic"] .skill-card:nth-child(6n + 3) {
+  background: #0284C7;
+  border-color: #38BDF8;
+  box-shadow: 0 6px 0 #0369A1, 0 12px 24px rgba(3, 105, 161, 0.24);
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 3) h3 {
+  color: #FFFFFF;
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 3) p {
+  color: #E0F2FE;
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 3)::before {
+  background-image: radial-gradient(circle at 12px 6px, #38BDF8 0, #38BDF8 7px, transparent 8px);
+}
+
+[data-theme="arctic"] .skill-card:nth-child(6n + 4) {
+  background: #0F3D6E;
+  border-color: #38BDF8;
+  box-shadow: 0 6px 0 #092747, 0 12px 24px rgba(9, 39, 71, 0.26);
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 4) h3 {
+  color: #7DD3FC;
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 4) p {
+  color: #F0F9FF;
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 4)::before {
+  background-image: radial-gradient(circle at 12px 6px, #1D63A8 0, #1D63A8 7px, transparent 8px);
+}
+
+[data-theme="arctic"] .skill-card:nth-child(6n + 5) {
+  background: #ECFEFF;
+  border-color: #67E8F9;
+  box-shadow: 0 6px 0 #67E8F9, 0 12px 24px rgba(8, 145, 178, 0.12);
+}
+
+[data-theme="arctic"] .skill-card:nth-child(6n + 6) {
+  background: #FFF7ED;
+  border-color: #FDBA74;
+  box-shadow: 0 6px 0 #FDBA74, 0 12px 24px rgba(194, 65, 12, 0.1);
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 6) h3 {
+  color: #C2410C;
+}
+[data-theme="arctic"] .skill-card:nth-child(6n + 6)::before {
+  background-image: radial-gradient(circle at 12px 6px, #FDBA74 0, #FDBA74 7px, transparent 8px);
+}
+
+/* Experience: Timeline Designed Like Connected LEGO Blocks */
+[data-theme="arctic"] .timeline::before {
+  width: 10px;
+  left: 17px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    180deg,
+    #0EA5E9 0px,
+    #0EA5E9 18px,
+    #0369A1 18px,
+    #0369A1 22px
+  );
+  box-shadow: 2px 0 0 rgba(11, 37, 69, 0.14);
+}
+
+[data-theme="arctic"] .timeline-dot {
+  left: 9px;
+  top: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #38BDF8;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 3px 0 #0369A1, 0 0 12px rgba(14, 165, 233, 0.45);
+}
+
+[data-theme="arctic"] .timeline-content {
+  border-color: #7DD3FC;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+}
+
+/* Projects: Ice-Blue and White Surfaces with Brick Borders */
+[data-theme="arctic"] .project-card:nth-child(odd) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 249, 255, 0.92) 100%);
+  border-color: #93D5FA;
+}
+
+[data-theme="arctic"] .project-card:nth-child(even) {
+  background: linear-gradient(180deg, rgba(224, 242, 254, 0.92) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border-color: #7DD3FC;
+}
+
+/* Interests: Miniature Snow/Ice Landscape Details */
+[data-theme="arctic"] .interest-card {
+  padding-bottom: 34px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E6F5FF 100%);
+}
+
+[data-theme="arctic"] .interest-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(
+    90deg,
+    #BAE6FD 0%,
+    #BAE6FD 24%,
+    #7DD3FC 24%,
+    #7DD3FC 52%,
+    #38BDF8 52%,
+    #38BDF8 76%,
+    #BAE6FD 76%,
+    #BAE6FD 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Contact: Frozen LEGO-Style Panel with Transparent Ice-Brick Accents */
+[data-theme="arctic"] .contact-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(207, 238, 255, 0.72) 55%,
+    rgba(186, 230, 253, 0.68) 100%
+  );
+  border: 2px solid rgba(56, 189, 248, 0.65);
+  box-shadow:
+    inset 0 0 28px rgba(255, 255, 255, 0.7),
+    0 7px 0 rgba(125, 211, 252, 0.85),
+    0 18px 38px rgba(2, 132, 199, 0.16);
+}
+
+[data-theme="arctic"] .contact-card::before {
+  background-image: radial-gradient(
+    circle at 12px 6px,
+    rgba(56, 189, 248, 0.58) 0,
+    rgba(56, 189, 248, 0.58) 7px,
+    transparent 8px
+  );
+}
+
+/* ===========================
+   Keyframes
+   =========================== */
+@keyframes polarSunPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.82;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes arcticFogDrift {
+  0% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  100% {
+    transform: translate3d(3%, -6px, 0);
+  }
+}
+
+@keyframes stationBeaconBlink {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.85));
+  }
+  50% {
+    opacity: 0.35;
+    filter: none;
+  }
+}
+
+@keyframes minifigBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+@keyframes scannerWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes expeditionTraverse {
+  0% {
+    transform: translate3d(-210px, 0, 0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 40px), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes vehicleBounce {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes wheelSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes snowTrailPuff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-24px, -12px, 0) scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* ===========================
+   Responsive Tuning
+   =========================== */
+@media (max-width: 900px) {
+  .arctic-basecamp-wrap {
+    right: 2%;
+    bottom: 9.5%;
+    width: min(64vw, 340px);
+    opacity: 0.92;
+  }
+
+  .arctic-rover-mover {
+    width: 148px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 640px) {
+  .arctic-mountains-far {
+    height: 38%;
+  }
+
+  .arctic-mountains-mid {
+    height: 30%;
+  }
+
+  .arctic-terrain-front {
+    height: 18%;
+  }
+
+  .arctic-basecamp-wrap {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 8.5%;
+    width: 78vw;
+    max-width: 300px;
+    opacity: 0.86;
+  }
+
+  .arctic-rover-track {
+    bottom: 3%;
+    height: 74px;
+  }
+
+  .arctic-rover-mover {
+    width: 132px;
+    height: 62px;
+  }
+}
+
+/* ===========================
+   Reduced Motion Accessibility
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  .arctic-polar-sun,
+  .arctic-fog-layer,
+  .station-beacon-led,
+  .arctic-explorer-minifig,
+  .minifig-scanner-arm,
+  .arctic-rover-mover,
+  .rover-chassis-bounce,
+  .rover-wheel,
+  .rover-snow-puff {
+    animation: none !important;
+  }
+
+  .arctic-rover-mover {
+    transform: translate3d(14vw, 0, 0);
+    opacity: 1;
+  }
+
+  .rover-snow-puff {
+    display: none;
+  }
+}

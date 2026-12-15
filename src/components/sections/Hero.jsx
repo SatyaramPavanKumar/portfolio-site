@@ -3,12 +3,16 @@ import { motion as Motion } from "framer-motion";
 import profileimage from "../../assets/7.png";
 import { useTheme } from "../../hooks/useTheme";
 import { THEME_IDS } from "../../themes/themeConfig";
+import GoldenDesertScene from "../GoldenDesertScene";
+import ArcticExpeditionScene from "../ArcticExpeditionScene";
 import "../../styles/hero.css";
 
 const START_DATE = new Date("2022-06-06T10:56:01");
 
 export default function Hero() {
   const { activeThemeId, theme, isAuto, istTimeLabel } = useTheme();
+  const isGolden = activeThemeId === THEME_IDS.GOLDEN;
+  const isArctic = activeThemeId === THEME_IDS.ARCTIC;
   const isDoomsday = activeThemeId === THEME_IDS.DOOMSDAY;
 
   const [experience, setExperience] = useState({
@@ -74,11 +78,14 @@ export default function Hero() {
   return (
     <Motion.section
       id="hero"
-      className="hero-section"
+      className={`hero-section ${isGolden ? "is-golden" : ""} ${isArctic ? "is-arctic" : ""}`}
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8 }}
     >
+      {isGolden && <GoldenDesertScene />}
+      {isArctic && <ArcticExpeditionScene />}
+
       <div className="hero-content">
         <div className={`hero-status-pill ${isDoomsday ? "is-doomsday" : ""}`}>
           <span className="hero-status-dot" aria-hidden="true" />
@@ -120,7 +127,7 @@ export default function Hero() {
           <a
             id="resumeLink"
             className="linkButtonStyle"
-            href="/pavan_resume_2026_nov.pdf"
+            href="/Satyaram_Pavan_Kumar_Pothina_26Nov.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
