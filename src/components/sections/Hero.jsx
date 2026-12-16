@@ -127,7 +127,7 @@ export default function Hero() {
           <a
             id="resumeLink"
             className="linkButtonStyle"
-            href="/Satyaram_Pavan_Kumar_Pothina_26Nov.pdf"
+            href="/Satyaram_Pavan_Kumar_DotNet_4Yrs.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
